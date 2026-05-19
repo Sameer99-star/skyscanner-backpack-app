@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@babel/preset-react": "^7.28.5",
     "@skyscanner/backpack-react-scripts": "11.2.2",
     "@skyscanner/backpack-web": "^42.19.2",
     "@skyscanner/cra-template-backpack": "0.0.9",
+    "ajv": "^6.12.6",
+    "ajv-keywords": "^3.5.2",
     "bpk-mixins": "^42.0.1",
     "bpk-stylesheets": "^3.2.0",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-scripts": "^5.0.1",
     "react-transition-group": "^4.4.5",
     "sass": "^1.99.0"
   },
@@ -32,5 +36,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "bpk-component-calendar": "^13.1.2"
   }
 }
