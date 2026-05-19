@@ -1,0 +1,47 @@
+@import '~bpk-stylesheets/base';
+@import '~bpk-stylesheets/index';
+@import '~bpk-mixins/index';
+
+@mixin container {
+  max-width: $bpk-breakpoint-desktop;
+  margin: 0 auto;
+}
+
+.App {
+  text-align: center;
+
+  &__header {
+    padding: 32px;
+    background-color: #0074e4;
+    background-image: linear-gradient(to right, #0074e4, #00a1ff);
+    color: white;
+
+    @include bpk-box-shadow-sm;
+
+    @include bpk-breakpoint-mobile {
+      padding: 40px;
+    }
+  }
+
+  &__header-inner {
+    @include container;
+  }
+
+  &__main {
+    padding: 50px;
+
+    @include container;
+
+    @include bpk-breakpoint-mobile {
+      padding: 16px;
+    }
+  }
+
+  &__heading {
+    margin-bottom: 10px;
+  }
+
+  &__text {
+    margin-bottom: 10px;
+  }
+}
