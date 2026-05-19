@@ -18,6 +18,31 @@ const App = () => {
   const [travelDate, setTravelDate] = useState('');
   const [showResult, setShowResult] = useState(false);
   const [loading, setLoading] = useState(false);
+  const flights = [
+  {
+    airline: 'SkyJet Airways',
+    departure: '10:30 AM',
+    arrival: '1:45 PM',
+    duration: '3h 15m',
+    price: '₹4999',
+  },
+
+  {
+    airline: 'Air India',
+    departure: '2:00 PM',
+    arrival: '5:30 PM',
+    duration: '3h 30m',
+    price: '₹6200',
+  },
+
+  {
+    airline: 'IndiGo',
+    departure: '6:15 PM',
+    arrival: '9:00 PM',
+    duration: '2h 45m',
+    price: '₹5400',
+  },
+];
 
   return (
   <div className={getClassName('App')}>
@@ -116,45 +141,64 @@ onChange={(e) => setTravelDate(e.target.value)}
 
 {showResult && !loading && (
   <div
-  style={{
-    marginTop: '30px',
-    padding: '25px',
-    width: '320px',
-    borderRadius: '16px',
-    backgroundColor: '#ffffff',
-    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-    textAlign: 'left',
-  }}
->
-  <h2 style={{ marginBottom: '20px', color: '#1f3b73' }}>
-  ✈ Flight Found
-</h2>
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '20px',
+      marginTop: '30px',
+    }}
+  >
+    {flights.map((flight, index) => (
+      <div
+        key={index}
+        style={{
+          padding: '25px',
+          width: '320px',
+          borderRadius: '16px',
+          backgroundColor: '#ffffff',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+          textAlign: 'left',
+        }}
+      >
+        <h2 style={{ marginBottom: '20px', color: '#1f3b73' }}>
+          ✈ Flight Found
+        </h2>
 
-<p><strong>From:</strong> {fromCity}</p>
+        <p><strong>From:</strong> {fromCity}</p>
 
-<p><strong>To:</strong> {toCity}</p>
+        <p><strong>To:</strong> {toCity}</p>
 
-<p><strong>Date:</strong> {travelDate}</p>
+        <p><strong>Date:</strong> {travelDate}</p>
 
-<p><strong>Airline:</strong> SkyJet Airways</p>
+        <p><strong>Airline:</strong> {flight.airline}</p>
 
-<p><strong>Departure:</strong> 10:30 AM</p>
+        <p><strong>Departure:</strong> {flight.departure}</p>
 
-<p><strong>Arrival:</strong> 1:45 PM</p>
+        <p><strong>Arrival:</strong> {flight.arrival}</p>
 
-<p><strong>Duration:</strong> 3h 15m</p>
+        <p><strong>Duration:</strong> {flight.duration}</p>
 
-<p
-  style={{
-    marginTop: '15px',
-    fontSize: '20px',
-    fontWeight: 'bold',
-    color: '#0071c2',
-  }}
->
-  ₹4999
-</p>
-</div>
+        <p
+          style={{
+            marginTop: '15px',
+            fontSize: '20px',
+            fontWeight: 'bold',
+            color: '#0071c2',
+          }}
+        >
+          {flight.price}
+        </p>
+
+        <BpkButton
+          onClick={() =>
+            alert(`Booked ${flight.airline} successfully!`)
+          }
+        >
+          Book Now
+        </BpkButton>
+      </div>
+    ))}
+  </div>
 )}
 </div>
 </main>
