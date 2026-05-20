@@ -99,7 +99,7 @@ const App = () => {
            parseInt(a.price.replace('₹', ''));
   }
 
-  if (sortOrder === 'fastest') {
+  if (sortOrder === 'fastest' || showFastOnly) {
 
   const getMinutes = (duration) => {
 
