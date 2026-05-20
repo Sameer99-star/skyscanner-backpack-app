@@ -21,6 +21,7 @@ const App = () => {
   const [sortOrder, setSortOrder] = useState('default');
   const [noFlights, setNoFlights] = useState(false);
   const [showCheapOnly, setShowCheapOnly] = useState(false);
+  const [showFastOnly, setShowFastOnly] = useState(false);
   const flights = [
   {
     airline: 'SkyJet Airways',
@@ -55,13 +56,35 @@ const App = () => {
 
  const sortedFlights = [...flights]
 
-.filter((flight) => {
+ .filter((flight) => {
 
-  if (!showCheapOnly) return true;
+  if (showCheapOnly) {
 
-  return (
-    parseInt(flight.price.replace('₹', '')) <= 5500
-  );
+    const price =
+      parseInt(flight.price.replace('₹', ''));
+
+    if (price > 5500) {
+      return false;
+    }
+  }
+
+  if (showFastOnly) {
+
+    const parts = flight.duration.split(' ');
+
+    const hours = parseInt(parts[0]);
+
+    const minutes = parseInt(parts[1]);
+
+    const totalMinutes =
+      hours * 60 + minutes;
+
+    if (totalMinutes > 210) {
+      return false;
+    }
+  }
+
+  return true;
 })
 
 .sort((a, b) => {
@@ -75,6 +98,27 @@ const App = () => {
     return parseInt(b.price.replace('₹', '')) -
            parseInt(a.price.replace('₹', ''));
   }
+
+  if (sortOrder === 'fastest') {
+
+  const getMinutes = (duration) => {
+
+    const parts = duration.split(' ');
+
+    const hours = parseInt(parts[0]);
+
+    const minutes = parseInt(parts[1]);
+
+    return hours * 60 + minutes;
+
+  };
+
+  return (
+    getMinutes(a.duration) -
+    getMinutes(b.duration)
+  );
+
+}
 
   return 0;
 });
@@ -161,6 +205,11 @@ onChange={(e) => setTravelDate(e.target.value)}
   <option value="highToLow">
     Price: High to Low
   </option>
+
+  <option value="fastest">
+  Fastest First
+</option>
+
 </select>
 
 <label
@@ -180,6 +229,26 @@ onChange={(e) => setTravelDate(e.target.value)}
   />
 
   Show only cheap flights
+</label>
+
+
+<label
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    fontWeight: 'bold',
+  }}
+>
+  <input
+    type="checkbox"
+    checked={showFastOnly}
+    onChange={() =>
+      setShowFastOnly(!showFastOnly)
+    }
+  />
+
+  Show only fast flights
 </label>
 
 <BpkButton
@@ -277,6 +346,20 @@ if (
 )}
 
 {showResult && !loading && (
+ <>
+
+<div
+  style={{
+    fontWeight: 'bold',
+    fontSize: '18px',
+    marginBottom: '10px',
+    color: '#1f3b73',
+  }}
+>
+  {sortedFlights.length} flights found
+</div>
+
+
 
   <div
     style={{
@@ -290,10 +373,6 @@ if (
       <div
   key={index}
 
-  style={{
-  position: 'relative',
-}}
-
   onMouseEnter={(e) => {
     e.currentTarget.style.transform = 'translateY(-8px)';
     e.currentTarget.style.boxShadow =
@@ -305,6 +384,7 @@ if (
       '0 8px 20px rgba(0,0,0,0.18)';
   }}
   style={{
+            position: 'relative',
             padding: '25px',
             width: '320px',
             borderRadius: '16px',
@@ -433,6 +513,7 @@ if (
       </div>
     ))}
   </div>
+  </>
 )}
 </div>
 </main>
